@@ -1,6 +1,6 @@
 ---
 name: rebrand
-description: Use when rebranding, white-labeling, reskinning, or renaming forked/open-source software from GitHub or website URLs, possibly merging multiple repos. Triggers on "rebrand", "white-label", "reskin", "rename project", "rebrand this repo". Not for single identifier renames or in-repo refactors.
+description: Use when rebranding, white-labeling, reskinning, debranding, or renaming forked/open-source software from GitHub or website URLs, possibly merging multiple repos into one product. Triggers on "rebrand", "white-label", "reskin", "debrand", "rename project", "rebrand this repo", "merge these repos". Not for single identifier renames, in-repo refactors, or ordinary feature work.
 ---
 
 # Rebrand
@@ -41,7 +41,14 @@ compare-captures, prune-gaps, retro, skill-review). Use these, not hand-rolled s
 7. Report — tokens, counts, features, verification, rubric score, removal log,
    benchmark, gap ledger (`Gaps: none observed` or list), retro, follow-ups.
 8. Sync (optional) — diff upstream; adopt/adapt/decline/defer; prune gaps
-   (prune-gaps); re-run RALPH.
+   (prune-gaps; rebrand-run prunes by default); re-run RALPH.
+
+## Memory & scheduling
+- `rebrand-gaps.md` is the memory ledger: prune resolved entries each sync
+  (`prune-gaps.py`, automatic in `rebrand-run.py`).
+- Schedule periodic sync/prune with cron, e.g.
+  `0 9 * * 1 cd <workspace> && python3 <skill>/scripts/rebrand-run.py --brand brand.json --root . --resume --no-capture`
+  or an automation in your agent runtime.
 
 ## Quality contract
 Real code only; evidence only; no dead weight; ≤666 lines; ruff C901 ≤20;

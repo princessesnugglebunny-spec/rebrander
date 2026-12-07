@@ -132,6 +132,53 @@ def run_js_ast(args: argparse.Namespace) -> dict:
     return {"files_changed": js_files_changed, "total_changes": js_changes, "engine": "acorn"}
 
 
+AST_GREP_LANGS = {
+    "typescript": ("ts", "tsx", "js", "jsx"),
+    "python": ("py",),
+    "go": ("go",),
+    "rust": ("rs",),
+    "jvm": ("java", "cs"),
+}
+
+
+def _ast_grep_rule_files(root: Path) -> dict:
+    """Map ast-grep language id to the files of that language under root."""
+    by_lang: dict = {}
+    ext_map = {ext: lang for lang, exts in AST_GREP_LANGS.items() for ext in exts}
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames[:] = [d for d in dirnames if d not in {".git", "node_modules", "__pycache__"}]
+        for fn in filenames:
+            ext = Path(fn).suffix.lower().lstrip(".")
+            lang = ext_map.get(ext)
+            if lang:
+                by_lang.setdefault(lang, []).append(str(Path(dirpath) / fn))
+    return by_lang
+
+
+def run_ast_grep(args: argparse.Namespace, langs: set) -> dict:
+    """Apply every brand token pair with ast-grep, per detected language."""
+    brand = bt.load_brand(args.brand)
+    pairs = bt.token_pairs(brand)
+    files_by_lang = _ast_grep_rule_files(args.root)
+    attempted = 0
+    applied = 0
+    for lang in sorted(langs):
+        lg = AST_GREP_LANGS.get(lang, (lang,))[0]
+        targets = files_by_lang.get(lang, [])
+        if not targets:
+            continue
+        for old, new in pairs:
+            attempted += 1
+            r = subprocess.run(
+                ["ast-grep", "run", "--pattern", old, "--rewrite", new, "--lang", lg, *targets],
+                capture_output=True,
+                text=True,
+            )
+            if r.returncode == 0 and r.stdout.strip():
+                applied += 1
+    return {"engine": "ast-grep", "pairs_attempted": attempted, "pairs_applied": applied}
+
+
 def build_packs() -> dict:
     """Return availability metadata for each rename pack."""
     node_available = tool_available("node")
@@ -225,19 +272,7 @@ def main() -> int:
 
     ast_grep_result = None
     if getattr(args, "ast_grep", False) and tool_available("ast-grep"):
-        ast_grep_result = {"files_changed": 0, "engine": "ast-grep"}
-        brand = bt.load_brand(args.brand)
-        pairs = bt.token_pairs(brand)
-        lang_map = {"typescript": "ts", "python": "py", "go": "go", "rust": "rs", "jvm": "java"}
-        for lang in langs:
-            lg = lang_map.get(lang, lang)
-            for old, new in pairs[:5]:
-                subprocess.run(
-                    ["ast-grep", "run", "--pattern", old, "--rewrite", new, "--lang", lg, str(args.root)],
-                    capture_output=True,
-                    text=True,
-                )
-        ast_grep_result["pairs_attempted"] = len(pairs)
+        ast_grep_result = run_ast_grep(args, langs)
     js_ast_result = (
         run_js_ast(args)
         if "typescript" in langs and tool_available("node") and args.mode == "apply"
