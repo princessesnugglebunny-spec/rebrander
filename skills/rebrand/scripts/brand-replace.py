@@ -641,7 +641,8 @@ def main() -> int:
             receipt = args.root / "brand-replace.receipt.json"
             try:
                 receipt.write_text(json.dumps({"status": "verified", "files_changed": files_changed, "total_replacements": total_replacements}, indent=2), encoding="utf-8")
-                print(f"  Receipt written to {receipt}")
+                if not args.json:
+                    print(f"  Receipt written to {receipt}")
             except OSError:
                 pass
         if getattr(args, "_idempotent", False):

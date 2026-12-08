@@ -2,6 +2,20 @@
 
 All notable changes to Rebrander. Format: Keep a Changelog; SemVer.
 
+## [1.2.0] - 2026-12-08
+
+### Added
+- MCP read-only tools: `rebrand_replace` (dry-run/diff), `rebrand_artifact_scan`,
+  `rebrand_merge_preflight`, `rebrand_coupling_review` alongside doctor,
+  source-scan, inventory, rubric and report.
+- MCP resources: rebrand checklist, judge-look, plan template and brand schema.
+- Real fixture tests for `binary-diff.py` (compiled pre/post binaries) and
+  `benchmark.py` (two-repo run with CSV summary).
+
+### Fixed
+- `brand-replace.py --apply --json` appended a receipt line after the JSON
+  payload, breaking machine parsers (found via the benchmark fixture).
+
 ## [1.1.0] - 2026-12-08
 
 ### Added

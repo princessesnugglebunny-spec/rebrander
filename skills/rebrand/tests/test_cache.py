@@ -1,6 +1,5 @@
 """Tests for cache.py."""
 
-import json
 from pathlib import Path
 
 import sys
