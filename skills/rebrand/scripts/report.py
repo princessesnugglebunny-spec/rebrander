@@ -98,9 +98,9 @@ def main() -> int:
     lines.append("")
     lines.append("## Rubric score")
     lines.append("")
-    lines.append(f"- Score: {rubric.get('score', 'n/a')}/100 ({rubric.get('grade', '')})")
-    for cat in rubric.get("categories", []):
-        lines.append(f"  - {cat.get('name')}: {cat.get('score')}/{cat.get('max')}")
+    lines.append(f"- Score: {rubric.get('total_score', 'n/a')}/100 ({rubric.get('grade', '')})")
+    for name, cat in rubric.get("criteria", {}).items():
+        lines.append(f"  - {name}: {cat.get('score')}/{cat.get('max')}")
     lines.append("")
     lines.append("## Leftover scan")
     lines.append("")
