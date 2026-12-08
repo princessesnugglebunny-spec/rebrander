@@ -101,3 +101,14 @@ def test_ast_grep_rename(tmp_path):
     data = json.loads(r.stdout)
     assert "ast_grep_rename" in data
     assert "NewName" in (root / "app.js").read_text()
+
+
+def test_binary_diff_help():
+    r = run("binary-diff.py", "--help")
+    assert r.returncode == 0
+    assert "--before" in r.stdout
+
+
+def test_benchmark_help():
+    r = run("benchmark.py", "--help")
+    assert r.returncode == 0
