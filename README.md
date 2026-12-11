@@ -41,6 +41,7 @@ Core is Python stdlib only. Optional tools unlock extra capability:
 | `playwright` + chromium | `verify-browser.py` full checks (screenshots, overflow, console) |
 | system chromium | `verify-browser.py` CLI fallback (DOM + title + brand strings) |
 | ablation venv (`~/.local/share/rebrander/venv`) | `binary-diff.py`, deep `artifact-scan.py` |
+| `npm` + Node 20 + Playwright browser/Chrome + `ffmpeg` | optional UI-fidelity engine (`vendor/replica`): capture a reference UI and score a rebuild on layout/style/pixels/motion |
 
 `python3 scripts/doctor.py` reports what is present.
 

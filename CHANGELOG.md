@@ -2,6 +2,18 @@
 
 All notable changes to Rebrander. Format: Keep a Changelog; SemVer.
 
+## [1.3.0] - 2026-12-11
+
+### Added
+- Vendored the replica UI-fidelity engine (MIT, albertirgi/replica) under
+  `skills/rebrand/vendor/replica/` with its license.
+- `references/ui-fidelity.md`: setup, levels/gates, capture/compare loop.
+- MCP tools `rebrand_ui_capture` and `rebrand_ui_compare` (read-only wrappers;
+  they fail with a setup message when node, dependencies or a browser are
+  missing, never a fake pass).
+- `doctor.py` checks for npm, ffmpeg, the vendored engine and its dependencies.
+- SKILL.md RALPH step includes the optional UI compare.
+
 ## [1.2.0] - 2026-12-08
 
 ### Added

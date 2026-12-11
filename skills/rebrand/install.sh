@@ -49,6 +49,8 @@ fi
 rm -rf "${OPENCODE_CONFIG}/skills/rebrand"
 cp -r "${SKILL_SRC}" "${OPENCODE_CONFIG}/skills/rebrand"
 rm -f "${OPENCODE_CONFIG}/skills/rebrand/install.sh" "${OPENCODE_CONFIG}/skills/rebrand/index.json"
+# node_modules are machine-local (npm install), never distribute them.
+rm -rf "${OPENCODE_CONFIG}/skills/rebrand/vendor/replica/scripts/node_modules"
 
 # Mirror to Claude Code (OpenCode also discovers ~/.claude/skills).
 mkdir -p "${CLAUDE_SKILLS}"

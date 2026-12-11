@@ -57,6 +57,7 @@ python3 scripts/brand-replace.py --brand brand.json --root <repo> --dry-run
 | `derive-checks.py` | Derive pytest checks from PLAN.md |
 | `adopt.py` | Adopt existing profile into merged tree |
 | `rebrand-run.py` | End-to-end orchestrator (--fast/--resume) |
+| `vendor/replica/` | Optional UI-fidelity engine (MIT): capture a reference UI, score the rebuild on layout/style/pixels/motion |
 
 ## Tests
 

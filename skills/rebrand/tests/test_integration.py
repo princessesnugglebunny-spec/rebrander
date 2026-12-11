@@ -178,3 +178,27 @@ def test_benchmark_real(tmp_path):
         assert result["status"] == "ok"
         assert result["applied_total_replacements"] >= 1
     assert out.with_suffix(".csv").exists()
+
+
+def test_mcp_ui_tools_listed_and_fail_clearly(tmp_path):
+    proc = subprocess.Popen(
+        [sys.executable, str(SCRIPTS / "mcp-server.py")],
+        stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True,
+    )
+    page = tmp_path / "page.html"
+    page.write_text("<html><body>hi</body></html>", encoding="utf-8")
+    reqs = (
+        json.dumps({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}}) + "\n"
+        + json.dumps({"jsonrpc": "2.0", "id": 2, "method": "tools/list"}) + "\n"
+        + json.dumps({"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {
+            "name": "rebrand_ui_capture",
+            "arguments": {"target": f"file://{page}", "out": str(tmp_path / "ref")}}}) + "\n"
+    )
+    out, _ = proc.communicate(reqs, timeout=120)
+    lines = [json.loads(line) for line in out.splitlines() if line.strip()]
+    tools = [t["name"] for t in lines[1]["result"]["tools"]]
+    assert "rebrand_ui_capture" in tools
+    assert "rebrand_ui_compare" in tools
+    text = lines[2]["result"]["content"][0]["text"]
+    assert text
+    assert any(hint in text for hint in ("npm install", "browser", "playwright", "Error", "error"))

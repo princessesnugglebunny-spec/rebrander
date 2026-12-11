@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Tilt</title>
+<style>
+  /* Same look, different technique: the tilt runs on an unpainted wrapper via the Web Animations API,
+     and the text sits in a plain span inside it. */
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: Arial, sans-serif; background: #f6f4ef; color: #171717; }
+  .headline { margin: 80px; font-size: 64px; line-height: 72px; font-weight: 700; perspective: 600px; }
+  .mask { display: inline-block; }
+</style>
+</head>
+<body>
+  <h1 class="headline"><span class="mask"><span>Measure</span></span> <span class="mask"><span>the</span></span> <span class="mask"><span>tilt.</span></span></h1>
+  <script>
+    document.querySelectorAll('.mask').forEach((el, i) =>
+      el.animate([{ transform: 'translateY(100%) rotateX(-45deg)', opacity: 0 }, { transform: 'none', opacity: 1 }],
+        { duration: 800, delay: i * 100, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'both' }));
+  </script>
+</body>
+</html>

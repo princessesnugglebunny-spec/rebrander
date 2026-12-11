@@ -46,6 +46,10 @@ def main() -> int:
         check("node", lambda: has_exe("node")),
         check("playwright", lambda: py_mod("playwright")),
         check("chromium", lambda: has_exe("chromium") or has_exe("chromium-browser") or has_exe("google-chrome")),
+        check("npm", lambda: has_exe("npm")),
+        check("ffmpeg", lambda: has_exe("ffmpeg")),
+        check("replica-vendor", lambda: (Path(__file__).resolve().parent.parent / "vendor" / "replica" / "scripts" / "replica.mjs").exists()),
+        check("replica-deps", lambda: (Path(__file__).resolve().parent.parent / "vendor" / "replica" / "scripts" / "node_modules").exists()),
         check("jsonschema", lambda: py_mod("jsonschema")),
         check("libcst", lambda: py_mod("libcst")),
     ]

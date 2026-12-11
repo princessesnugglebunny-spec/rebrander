@@ -37,7 +37,8 @@ compare-captures, prune-gaps, retro, skill-review). Use these, not hand-rolled s
 5. Execute — brand.json; brand-replace --apply; metadata→UI→docs→assets→config→links;
    gen-assets; removal-log; commit original on `rebrand/original`.
 6. RALPH — build/test/lint/format/file-size → fix → source-scan → artifact-scan →
-   binary-diff → repeat until green + zero leftovers.
+   binary-diff → UI compare (optional, see `references/ui-fidelity.md`) → repeat
+   until green + zero leftovers.
 7. Report — tokens, counts, features, verification, rubric score, removal log,
    benchmark, gap ledger (`Gaps: none observed` or list), retro, follow-ups.
 8. Sync (optional) — diff upstream; adopt/adapt/decline/defer; prune gaps
@@ -49,6 +50,11 @@ compare-captures, prune-gaps, retro, skill-review). Use these, not hand-rolled s
 - Schedule periodic sync/prune with cron, e.g.
   `0 9 * * 1 cd <workspace> && python3 <skill>/scripts/rebrand-run.py --brand brand.json --root . --resume --no-capture`
   or an automation in your agent runtime.
+
+## UI fidelity (optional)
+For UI targets, `references/ui-fidelity.md` describes the vendored replica
+engine: capture the reference, score the rebuild on layout/style/pixels/motion,
+fix by gain until the gate passes. Never lower the level to force a pass.
 
 ## Quality contract
 Real code only; evidence only; no dead weight; ≤666 lines; ruff C901 ≤20;

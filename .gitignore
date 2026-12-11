@@ -10,3 +10,4 @@ build/
 .rebrand-cache.json
 brand-replace.manifest.json
 brand-replace.receipt.json
+node_modules/

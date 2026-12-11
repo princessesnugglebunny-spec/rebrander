@@ -1,0 +1,20 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Tilt</title>
+<style>
+  /* Looks done: same words, same rise, same timing, but flat (no rotateX, no perspective). */
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: Arial, sans-serif; background: #f6f4ef; color: #171717; }
+  h1 { margin: 80px; font-size: 64px; line-height: 72px; font-weight: 700; }
+  .w { display: inline-block; animation: rise 800ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .w:nth-child(2) { animation-delay: 100ms; }
+  .w:nth-child(3) { animation-delay: 200ms; }
+  @keyframes rise { from { transform: translateY(100%); opacity: 0; } }
+</style>
+</head>
+<body>
+  <h1><span class="w">Measure</span> <span class="w">the</span> <span class="w">tilt.</span></h1>
+</body>
+</html>
